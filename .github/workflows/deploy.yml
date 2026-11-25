@@ -1,0 +1,65 @@
+# Push to main = deploy this tool to every site it runs on. Set up by the
+# marketplace's deploy-tool.ps1, which stores each site's deploy token as a
+# secret and its build values as repo variables. TARGETS lists the sites:
+# MAIN is the tool's own site (plain names: TOOL_URL, ...); a hosted copy for
+# a client is named after it (TOOL_URL__HOPROBOT, ...). Until deploy-tool has
+# run, this workflow skips itself. Site settings (sign-in, who it asks) are
+# never touched here -- only the code.
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: deploy
+jobs:
+  deploy:
+    if: ${{ vars.TARGETS != '' || vars.TOOL_SLUG != '' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(vars.TARGETS || '["MAIN"]') }}
+    env:
+      TOOL_SLUG: ${{ matrix.target == 'MAIN' && vars.TOOL_SLUG || vars[format('TOOL_SLUG__{0}', matrix.target)] }}
+      TOOL_NAME: ${{ matrix.target == 'MAIN' && vars.TOOL_NAME || vars[format('TOOL_NAME__{0}', matrix.target)] }}
+      AAD_TENANT_ID: ${{ matrix.target == 'MAIN' && vars.AAD_TENANT_ID || vars[format('AAD_TENANT_ID__{0}', matrix.target)] }}
+      TOOL_URL: ${{ matrix.target == 'MAIN' && vars.TOOL_URL || vars[format('TOOL_URL__{0}', matrix.target)] }}
+      MARKETPLACE_URL: ${{ matrix.target == 'MAIN' && vars.MARKETPLACE_URL || vars[format('MARKETPLACE_URL__{0}', matrix.target)] }}
+      TOOL_PLAN: ${{ matrix.target == 'MAIN' && vars.TOOL_PLAN || vars[format('TOOL_PLAN__{0}', matrix.target)] || '' }}
+      AAD_CLIENT_ID: ${{ matrix.target == 'MAIN' && vars.AAD_CLIENT_ID || vars[format('AAD_CLIENT_ID__{0}', matrix.target)] || '' }}
+      HOSTED_BY: ${{ matrix.target != 'MAIN' && vars[format('HOSTED_BY__{0}', matrix.target)] || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build (${{ matrix.target }})
+        run: |
+          export COMMIT_DATE=$(git log -1 --format=%cs)
+          node .github/build-tool.mjs
+          cd dist/api && npm install --omit=dev --no-audit --no-fund --loglevel=error
+      - name: Deploy (${{ matrix.target }})
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ matrix.target == 'MAIN' && secrets.AZURE_STATIC_WEB_APPS_API_TOKEN || secrets[format('AZURE_STATIC_WEB_APPS_API_TOKEN__{0}', matrix.target)] }}
+          action: upload
+          app_location: dist/app
+          api_location: dist/api
+          output_location: ""
+          skip_app_build: true
+          skip_api_build: true
+      - name: Check it is live and still asks for sign-in
+        run: |
+          # Free plan: the page itself is public by design (the API checks
+          # every data request), so only "live" is checked.
+          # Own sign-in (staticwebapp.config.app.json): same -- the page sends
+          # people to /signin.html itself.
+          want=302; [ "$TOOL_PLAN" = "free" ] && want=200; [ -f staticwebapp.config.app.json ] && want=200
+          for i in $(seq 1 12); do
+            live=$(curl -s "$TOOL_URL/version.json" || true)
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$TOOL_URL/")
+            echo "try $i: page $code, $live"
+            if echo "$live" | grep -q "${GITHUB_SHA:0:7}" && [ "$code" = "$want" ]; then echo "live ($code)"; exit 0; fi
+            sleep 10
+          done
+          echo "not confirmed -- open $TOOL_URL in a private window: it must ask you to sign in"; exit 1

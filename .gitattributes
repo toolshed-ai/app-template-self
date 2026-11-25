@@ -1,0 +1,26 @@
+# Normalize line endings across every clone.
+#
+# Without this, Windows checks out LF and writes back CRLF, so `git status`
+# reports the entire repo as modified and a real change can hide inside a few
+# hundred lines of line-ending churn. Every toolshed-ai repo carries this.
+
+* text=auto eol=lf
+
+# Scripts that run on Linux (Azure SWA build) must keep LF.
+*.sh text eol=lf
+
+# Windows-only files keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Never touch binaries.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.svg text eol=lf
+*.woff binary
+*.woff2 binary
+*.pdf binary

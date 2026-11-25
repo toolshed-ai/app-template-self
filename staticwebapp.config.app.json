@@ -1,0 +1,20 @@
+{
+  "routes": [
+    { "route": "/.auth/*", "statusCode": 404 },
+    { "route": "/api/roles", "statusCode": 404 },
+    { "route": "/version.json", "headers": { "cache-control": "no-store" } },
+    { "route": "/toolshed.json", "headers": { "cache-control": "no-store" } }
+  ],
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/js/*", "/vendor/*", "/styles.css", "/api/*", "/*.json", "/.auth/*", "/signin.html", "/denied.html"]
+  },
+  "mimeTypes": { ".mjs": "text/javascript" },
+  "globalHeaders": {
+    "cache-control": "no-store",
+    "x-robots-tag": "noindex",
+    "referrer-policy": "same-origin",
+    "x-content-type-options": "nosniff"
+  },
+  "platform": { "apiRuntime": "node:22" }
+}

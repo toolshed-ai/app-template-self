@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>No access · __TOOL_NAME__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* toolshed-ai sign-in - Bone ground, one ember signal. Same shell for every app;
+   per-app content is the eyebrow, the tenant name, and the client accent swatch. */
+:root{
+  --ink:#16150F; --bone:#F4F2ED; --bone-shade:#EFECE5; --surface:#FFFFFF;
+  --ember:#D96A24; --ember-deep:#B4531D;
+  --rule:#DED9CF; --graphite:#5D5A4F; --body:#3C392F;
+  --client:#224376;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bone);color:var(--body);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  display:grid;place-items:center;padding:28px 20px;
+  background-image:
+    linear-gradient(rgba(22,21,15,.030) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,21,15,.030) 1px, transparent 1px),
+    linear-gradient(rgba(22,21,15,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,21,15,.055) 1px, transparent 1px);
+  background-size:16px 16px, 16px 16px, 96px 96px, 96px 96px;
+  background-position:center}
+
+.card{width:100%;max-width:412px;background:var(--surface);border:1px solid var(--rule);
+  border-radius:14px;padding:30px 30px 26px;box-shadow:0 14px 40px rgba(22,21,15,.09)}
+
+.mark{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);margin-bottom:22px}
+.mark svg{width:26px;height:26px;display:block;border-radius:5px}
+.wordmark{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.wordmark .ai{color:var(--ember-deep)}
+
+.eyebrow{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--graphite);margin:0 0 9px;display:flex;align-items:center;gap:8px}
+.eyebrow .swatch{width:9px;height:9px;border-radius:2px;background:var(--client);flex:none}
+h1{font-size:24px;line-height:1.15;letter-spacing:-.025em;font-weight:700;color:var(--ink);margin:0 0 8px}
+.lede{margin:0 0 22px;font-size:14px;color:var(--body)}
+
+.msbtn{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;
+  font-family:var(--sans);font-size:15px;font-weight:600;color:#fff;background:var(--ink);
+  border:1px solid var(--ink);border-radius:10px;padding:13px 18px;cursor:pointer;text-decoration:none;
+  transition:background .15s ease,border-color .15s ease}
+.ghost{display:block;text-align:center;margin-top:10px;font-size:13px;color:var(--graphite);text-decoration:none}
+.ghost:hover{text-decoration:underline}
+.msbtn:hover{background:#000}
+.msbtn:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.mslogo{width:17px;height:17px;flex:none}
+
+.facts{margin:22px 0 0;padding:16px 0 0;list-style:none;border-top:1px solid var(--rule)}
+.facts li{display:flex;gap:12px;padding:7px 0;font-size:13px}
+.facts .k{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.09em;
+  color:var(--graphite);flex:0 0 62px;padding-top:3px}
+.facts .v{color:var(--body)}
+
+.help{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--rule);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--graphite)}
+.help a{color:var(--ember-deep);text-decoration:none}
+.help a:hover{text-decoration:underline}
+.who{display:flex;align-items:center;gap:9px;background:var(--bone-shade);border:1px solid var(--rule);
+  border-radius:8px;padding:9px 12px;font-size:12.5px;color:var(--graphite);margin:0 0 20px}
+.who b{color:var(--ink);font-weight:600;word-break:break-all}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ember);flex:none}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <a class="mark" href="https://www.toolshed-ai.com" target="_blank" rel="noopener">
+    <svg viewBox="0 0 28 28" role="img" aria-label="toolshed-ai">
+      <rect x="0" y="0" width="28" height="28" fill="#16150F"/>
+      <rect x="15" y="5" width="8" height="2.8" fill="#D96A24"/>
+      <rect x="5" y="15" width="2.8" height="8" fill="#D96A24"/>
+    </svg>
+    <span class="wordmark">toolshed<span class="ai">-ai</span></span>
+  </a>
+
+  <p class="eyebrow"><span class="swatch"></span>__TOOL_NAME__</p>
+  <h1>This account doesn't have access</h1>
+  <p class="lede">You signed in, but this account hasn't been given access to this dashboard.</p>
+
+  <div class="who"><span class="dot"></span>Signed in as <b id="who">&hellip;</b></div>
+
+  <a class="msbtn" id="again" href="#">Check again</a>
+  <a class="ghost" href="/.auth/logout">Sign out and use another account</a>
+
+  <ul class="facts">
+    <li><span class="k">Access</span><span class="v">Given by whoever shared this dashboard with you &mdash; usually your company's marketplace admin.</span></li>
+    <li><span class="k">Just added?</span><span class="v">Choose Check again &mdash; it signs you in fresh and picks up the change.</span></li>
+    <li><span class="k">Reason</span><span class="v" id="why">&hellip;</span></li>
+  </ul>
+
+  <div class="help">
+    <span>Help: <a href="mailto:support@toolshed-ai.com">support@toolshed-ai.com</a></span>
+    <span id="ver"></span>
+  </div>
+</div>
+
+<script>
+/* Same check the sign-in runs (/api/why): who you are and why you were refused. */
+document.getElementById('again').href = '/.auth/logout?post_logout_redirect_uri=' +
+  encodeURIComponent('/.auth/login/aad?post_login_redirect_uri=/');
+fetch('/api/why', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+  document.getElementById('who').textContent = (j && j.who) || 'unknown';
+  document.getElementById('why').textContent = j ? (j.granted ? 'Access is granted now \u2014 choose Check again.' : (j.why || 'not given')) : 'could not be checked';
+}).catch(function () { document.getElementById('who').textContent = 'unknown'; document.getElementById('why').textContent = 'could not be checked'; });
+fetch('/version.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+  if (v && v.rev) document.getElementById('ver').textContent = 'Rev ' + v.rev;
+}).catch(function () {});
+</script>
+</body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>__TOOL_NAME__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="checking">
+<!-- The page shell is public (Free plan). js/access.js sends anyone not signed
+     in to /signin.html; every number comes from /api/..., which checks the
+     person again (api/src/guard.js). Never put data, names or secrets here. -->
+
+<header class="appbar">
+  <div class="logo"><span class="logomark" id="logoMark">&middot;</span><span id="appName">__TOOL_NAME__</span></div>
+  <span class="div"></span>
+  <span class="sys" id="sysLbl"></span>
+  <div class="right">
+    <button class="tgl" id="themeBtn" type="button" aria-pressed="false">
+      <span class="track"><span class="knob"></span></span><span id="themeLbl">Light</span>
+    </button>
+    <span class="div"></span>
+    <div class="user"><span class="avatar" id="userInitials">&middot;</span><span id="who"></span></div>
+    <a class="signout" href="/api/auth/logout">Sign out</a>
+  </div>
+</header>
+
+<!-- Sidebar: built from the module list in js/modules.js -->
+<nav class="side" aria-label="App areas">
+  <div id="navGroups"></div>
+  <div class="foot"><span class="rev-stamp" id="ver">Rev &mdash;</span></div>
+</nav>
+
+<div class="wrap">
+  <div class="area-head" id="areaHead">
+    <h1 class="pagetitle" id="pageTitle">&nbsp;</h1>
+    <span class="sub" id="pageSub"></span>
+    <span class="sp"></span>
+    <span id="pageTools"></span>
+  </div>
+
+  <!-- One empty panel per view (js/<view>.js draws it). Add a view: a div here,
+       its script below, and an entry in js/modules.js. -->
+  <div id="view-home" class="view hidden"></div>
+  <div id="view-settings" class="view hidden"></div>
+
+  <!-- Areas that aren't switched on yet (modules.js live: false) -->
+  <div id="soonArea" class="view hidden">
+    <div class="soonwrap"><div class="soonbox">
+      <span class="badge" id="soonBadge">Coming soon</span>
+      <h2 id="soonTitle"></h2>
+      <p id="soonText"></p>
+      <div class="skel"><div></div><div></div><div></div><div></div></div>
+    </div></div>
+  </div>
+</div>
+
+<footer class="appfoot">
+  <span class="rev-stamp">toolshed-ai</span>
+  <span id="footNote">__TOOL_NAME__</span>
+  <span class="right"><span id="footStats"></span><span id="footScope"></span></span>
+</footer>
+
+<script src="/js/config.js"></script>
+<script src="/js/core.js"></script>
+<script src="/js/access.js"></script>
+<script src="/js/modules.js"></script>
+<script src="/js/home.js"></script>
+<script src="/js/settings.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "tool-api",
+  "version": "1.0.0",
+  "description": "Tool API: its own sign-in, invite list, settings and change log",
+  "main": "src/functions/*.js",
+  "private": true,
+  "dependencies": {
+    "@azure/functions": "^4.5.0",
+    "pg": "^8.13.0"
+  }
+}

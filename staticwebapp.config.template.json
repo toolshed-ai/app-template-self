@@ -1,0 +1,33 @@
+{
+  "auth": {
+    "rolesSource": "/api/roles",
+    "identityProviders": {
+      "azureActiveDirectory": {
+        "registration": {
+          "openIdIssuer": "https://login.microsoftonline.com/__AAD_TENANT_ID__/v2.0",
+          "clientIdSettingName": "AAD_CLIENT_ID",
+          "clientSecretSettingName": "AAD_CLIENT_SECRET"
+        }
+      }
+    }
+  },
+  "routes": [
+    { "route": "/.auth/login/github", "statusCode": 404 },
+    { "route": "/version.json", "allowedRoles": ["anonymous"], "headers": { "cache-control": "no-store" } },
+    { "route": "/toolshed.json", "allowedRoles": ["anonymous"], "headers": { "cache-control": "no-store" } },
+    { "route": "/denied.html", "allowedRoles": ["authenticated"] },
+    { "route": "/styles.css", "allowedRoles": ["authenticated"] },
+    { "route": "/api/why", "allowedRoles": ["authenticated"] },
+    { "route": "/*", "allowedRoles": ["granted"] }
+  ],
+  "responseOverrides": {
+    "401": { "statusCode": 302, "redirect": "/.auth/login/aad" },
+    "403": { "rewrite": "/denied.html" }
+  },
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/js/*", "/styles.css", "/api/*", "/*.json", "/.auth/*"]
+  },
+  "globalHeaders": { "cache-control": "no-store" },
+  "platform": { "apiRuntime": "node:22" }
+}

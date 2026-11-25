@@ -1,0 +1,414 @@
+/* Styles -- toolshed-ai design tokens first, app rules below the divider, then
+   the toolshed-ai skin (Ink / Bone / Ember) which overrides the app tokens.
+   Keep one stylesheet; add a screen's rules in its own titled section at the end. */
+
+:root {
+  --ts-bg:        #F7F7F5;
+  --ts-surface:   #FFFFFF;
+  --ts-text:      #1A1D21;
+  --ts-text-dim:  #5C636E;
+  --ts-line:      #E1E3E0;
+  --ts-accent:    #C2571F;
+  --ts-accent-2:  #D9642A;
+  --ts-accent-sf: #FBEDE3;
+  --ts-radius:    10px;
+}
+:root[data-theme="dark"], :root:not([data-theme="light"]) {
+  --ts-accent:    #F0894B;
+  --ts-accent-2:  #F59E5B;
+  --ts-accent-sf: #2A1D14;
+}
+
+/* ---------------------------------------------------------------- App styles
+   Per-app rules below this line. */
+
+:root{
+  color-scheme:light;
+  --brand:#224376; --brand-ink:#ffffff; --brand-dim:rgba(255,255,255,.72);
+  --plane:#f9f9f7; --surface:#fcfcfb; --surface-2:#f3f2ee;
+  --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,0.10);
+  --s1:#2a78d6; --s2:#eb6834;
+  --good:#0ca30c; --crit:#d03b3b; --warn:#fab219; --up:#006300;
+  --downfill:rgba(208,59,59,.30); --downink:#a32222;
+  --upfill:rgba(12,163,12,.16);
+  --hdr:58px; --ftr:34px; --nav:212px;
+  --font:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  color-scheme:dark;
+  --plane:#0d0d0d; --surface:#1a1a19; --surface-2:#232321;
+  --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,0.10);
+  --s1:#3987e5; --s2:#d95926; --up:#0ca30c;
+  --downfill:rgba(230,103,103,.32); --downink:#e66767; --upfill:rgba(12,163,12,.20);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --plane:#0d0d0d; --surface:#1a1a19; --surface-2:#232321;
+  --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,0.10);
+  --s1:#3987e5; --s2:#d95926; --up:#0ca30c;
+  --downfill:rgba(230,103,103,.32); --downink:#e66767; --upfill:rgba(12,163,12,.20);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:112px}
+body{margin:0;background:var(--plane);color:var(--ink);font-family:var(--font);
+  font-size:13.5px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  padding-top:var(--hdr);padding-bottom:calc(var(--ftr) + 8px)}
+
+/* ---- fixed brand header / footer ---- */
+.appbar{position:fixed;left:0;right:0;top:0;height:var(--hdr);z-index:60;background:var(--brand);
+  color:var(--brand-ink);display:flex;align-items:center;gap:14px;padding:0 18px}
+/* graph-paper texture - a quiet nod to the toolshed-ai site ground */
+.appbar,.appfoot{
+  background-color:var(--brand);
+  background-image:
+    linear-gradient(rgba(255,255,255,.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.075) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px);
+  background-size:15px 15px, 15px 15px, 75px 75px, 75px 75px;
+  background-position:center;
+  border-bottom:1px solid rgba(255,255,255,.10)}
+.appfoot{border-bottom:0;border-top:1px solid rgba(255,255,255,.10)}
+.appbar .logo{font-size:15.5px}
+.appbar .logomark{width:27px;height:27px;font-size:11.5px}
+.appbar .logo{display:flex;align-items:center;gap:9px;font-weight:640;font-size:14.5px;letter-spacing:-.01em}
+.logomark{width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.14);
+  display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.02em}
+.appbar .div{width:1px;height:20px;background:rgba(255,255,255,.22)}
+.appbar .sys{font-size:12px;color:var(--brand-dim)}
+.appbar .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.user{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--brand-ink)}
+.avatar{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.18);
+  display:grid;place-items:center;font-size:10.5px;font-weight:640}
+.user .role{color:var(--brand-dim);font-size:11px}
+.appfoot{position:fixed;left:0;right:0;bottom:0;height:var(--ftr);z-index:60;background:var(--brand);
+  color:var(--brand-dim);display:flex;align-items:center;gap:14px;padding:0 18px;font-size:11.5px}
+.appfoot .right{margin-left:auto;display:flex;gap:14px;align-items:center}
+
+/* theme toggle */
+.tgl{background:none;border:0;padding:0;font:inherit;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--brand-dim);cursor:pointer;user-select:none}
+.tgl .track{width:34px;height:19px;border-radius:999px;background:rgba(255,255,255,.22);position:relative;transition:.15s}
+.tgl .knob{position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:.15s}
+.tgl[aria-pressed="true"] .track{background:rgba(255,255,255,.38)}
+.tgl[aria-pressed="true"] .knob{left:17px}
+
+.wrap{max-width:1320px;margin-left:var(--nav);padding:10px 18px 20px}
+
+/* ---- cards ---- */
+.grid{display:grid;gap:10px;align-items:start}
+.grid>*{min-width:0}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:10px;align-items:stretch}
+/* equal-height KPI tiles: .grid sets align-items:start for the chart cards,
+   so the KPI row opts back into stretch and pins .meta to the bottom. */
+.kpi{display:flex;flex-direction:column}
+.kpi .meta{margin-top:auto;padding-top:4px}
+.card{min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 14px}
+.card h3{margin:0;font-size:13px;font-weight:600;color:var(--ink)}
+.card .hint{font-size:11.5px;color:var(--muted);margin:2px 0 0}
+.cardhead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.cardhead .tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.range{font-size:11px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--border);
+  border-radius:999px;padding:2px 9px;max-width:100%}
+.btn{font:inherit;font-size:12.5px;color:var(--ink);background:var(--surface);
+  border:1px solid var(--border);border-radius:7px;padding:5px 10px;cursor:pointer}
+.btn:hover{background:var(--surface-2)}
+.btn.mini{font-size:11.5px;padding:3px 8px;color:var(--ink-2)}
+.kpi .label{font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.kpi .value{font-size:24px;font-weight:640;letter-spacing:-.02em;line-height:1.12}
+.kpi .hero{font-size:32px}
+.kpi .meta{font-size:11.5px;color:var(--ink-2);margin-top:4px}
+.delta{font-weight:600}
+.delta.up{color:var(--up)} .delta.down{color:var(--crit)} .delta.flat{color:var(--muted)}
+.two{grid-template-columns:1.5fr 1fr}
+.half{grid-template-columns:1fr 1fr}
+@media(max-width:980px){.two,.half{grid-template-columns:1fr}}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);margin:0 0 4px}
+.legend .k{display:inline-flex;align-items:center;gap:6px}
+.swatch{width:10px;height:10px;border-radius:3px;display:inline-block}
+.swatch.line{width:14px;height:2px;border-radius:2px}
+.swatch.ghost{background:transparent;border:1.5px dashed var(--s1)}
+
+/* tags */
+.tag{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:560;line-height:1.45;
+  border-radius:999px;padding:1px 6px;white-space:nowrap;border:1px solid transparent;
+  font-variant-numeric:normal;vertical-align:middle}
+td .tag{font-size:9.5px;padding:0 5px;letter-spacing:0}
+td:last-child{max-width:260px;white-space:normal}
+td .tagrow{flex-wrap:wrap;gap:3px}
+.tag.up{background:var(--upfill);color:var(--up);border-color:rgba(12,163,12,.35)}
+.tag.down{background:var(--downfill);color:var(--downink);border-color:rgba(208,59,59,.4)}
+.tag.jumpup{background:var(--surface-2);color:var(--up);border-color:rgba(12,163,12,.35)}
+.tag.jumpdn{background:var(--surface-2);color:var(--downink);border-color:rgba(208,59,59,.35)}
+.tag.n{background:var(--surface-2);color:var(--ink-2);border-color:var(--border)}
+.tagrow{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle}
+td .tagrow{flex-wrap:nowrap}
+
+/* tables */
+.tablewrap{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:right;padding:5px 9px;border-bottom:1px solid var(--grid);white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;font-variant-numeric:normal}
+th{color:var(--muted);font-weight:560;font-size:11.5px;background:var(--surface);cursor:pointer}
+th.nosort{cursor:default}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr.on{background:var(--surface-2)}
+td.name{max-width:250px;overflow:hidden;text-overflow:ellipsis}
+tr.clickable td:first-child{cursor:pointer}
+.pager{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:8px;
+  font-size:12px;color:var(--muted)}
+.pager .btn{padding:3px 9px}
+.hidden{display:none!important}
+.empty{color:var(--muted);font-size:12.5px;padding:14px 0}
+.note{font-size:11.5px;color:var(--muted);margin-top:6px}
+
+/* narrow screens */
+.appbar,.appfoot{overflow:hidden}
+.appbar .logo,.user span{white-space:nowrap}
+@media(max-width:760px){
+  .appbar .sys,.appbar .div,.user .role{display:none}
+  .appbar{gap:10px;padding:0 12px}
+  .appfoot > span:first-child{display:none}
+  .appfoot{justify-content:flex-end;padding:0 12px}
+  .appfoot .right{flex-wrap:nowrap;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;gap:8px}
+  .wrap{padding:10px 12px 22px}
+  html{scroll-padding-top:150px}
+}
+@media(max-width:480px){ .appfoot .right span:last-child{display:none} }
+
+/* toolshed-ai header mark + rev stamp ------------------------------------ */
+.ts-brand{display:inline-flex;align-items:center;color:var(--brand-dim);
+  text-decoration:none;flex:0 0 auto;transition:color .15s ease}
+.ts-brand:hover{color:var(--brand-ink)}
+.ts-brand{gap:8px;color:var(--brand-ink);opacity:.94}
+.ts-brand:hover{opacity:1}
+.ts-mark{height:22px;width:22px;display:block}
+.ts-word{font-size:12.5px;font-weight:600;letter-spacing:.01em;line-height:1}
+.ts-ai{color:#F0894B}
+@media(max-width:760px){.ts-word{display:none}.ts-brand{padding:3px}}
+.rev-stamp{font-size:11px;letter-spacing:.04em;opacity:.75;white-space:nowrap}
+.signout{font-size:11.5px;color:var(--brand-dim);text-decoration:none;border:1px solid rgba(255,255,255,.22);
+  border-radius:7px;padding:4px 10px;white-space:nowrap}
+.signout:hover{color:var(--brand-ink);border-color:rgba(255,255,255,.45)}
+@media(max-width:760px){.signout{display:none}}
+
+/* ---------------------------------------------------------------- Sidebar navigation
+   Areas moved from top tabs to a frozen left rail (2026-09-07). */
+.side{position:fixed;top:var(--hdr);bottom:var(--ftr);left:0;width:var(--nav);z-index:50;
+  background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;
+  padding:10px 0;overflow-y:auto}
+.side .grp{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+  padding:8px 16px 5px;font-weight:600}
+.nav{display:flex;flex-direction:column;gap:1px;padding:0 8px}
+.nav button{font:inherit;text-align:left;background:none;border:0;color:var(--ink-2);padding:8px 10px;
+  border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:500}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button[aria-current="true"]{background:var(--brand);color:#fff;font-weight:600}
+.nav button:focus-visible{outline:2px solid var(--s1);outline-offset:1px}
+.nav svg{width:16px;height:16px;flex:none;opacity:.9}
+.nav .soon{margin-left:auto;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--border);border-radius:999px;padding:1px 6px;font-weight:600}
+.nav button[aria-current="true"] .soon{color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.35)}
+.side .foot{margin-top:auto;padding:10px 16px 4px;font-size:11px;color:var(--muted);border-top:1px solid var(--border)}
+.pagetitle{font-size:15px;font-weight:640;letter-spacing:-.01em;margin:0 6px 0 0}
+
+/* coming-soon areas */
+.soonwrap{display:grid;place-items:center;min-height:56vh;text-align:center}
+.soonbox{max-width:470px;padding:28px}
+.soonbox .badge{display:inline-block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  font-weight:700;color:var(--ink);background:var(--surface-2);border:1px solid var(--border);
+  border-radius:999px;padding:3px 11px}
+.soonbox h2{font-size:22px;font-weight:640;letter-spacing:-.02em;margin:12px 0 6px}
+.soonbox p{color:var(--ink-2);margin:0 auto;max-width:44ch}
+.skel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.skel div{height:56px;border-radius:10px;background:var(--surface);border:1px dashed var(--border)}
+
+/* ================================================================ toolshed-ai skin
+   Ported from the approved prototype (2026-09-07). One shell, two grounds:
+   Bone for light, Graphite/black for dark. Ember is the signal in both - Ember Deep
+   on light, Ember Light on dark, so the accent keeps contrast either way. The header
+   and footer bars stay Ink in both themes so the chrome reads the same.
+   This block overrides the app tokens above; structure and layout are untouched. */
+
+:root{
+  color-scheme:light;
+  --ink:#16150F; --ink-2:#3C392F; --muted:#5D5A4F;
+  --plane:#F4F2ED; --surface:#FFFFFF; --surface-2:#EFECE5;
+  --border:#DED9CF; --grid:#E4E0D7; --axis:#B9B3A6;
+  --brand:#16150F; --brand-ink:#F0EEEA; --brand-dim:#A8A49B;
+  --ember:#D96A24; --ember-ink:#B4531D;
+  --gridline:rgba(22,21,15,.030); --gridline-2:rgba(22,21,15,.055);
+  --s1:#4C6C8C; --s2:#B4531D;
+  --good:#2E7D4F; --crit:#B3413E; --warn:#8A6A12; --up:#2E7D4F; --downink:#B3413E;
+  --goodfill:rgba(46,125,79,.13); --critfill:rgba(179,65,62,.12); --warnfill:rgba(138,106,18,.12);
+  /* bar fills need more weight than tag fills on a light ground */
+  --upfill:rgba(46,125,79,.42); --downfill:rgba(179,65,62,.38);
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --display:"Archivo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  color-scheme:dark;
+  --ink:#F0EEEA; --ink-2:#A8A49B; --muted:#7D7A72;
+  --plane:#0E0F10; --surface:#202225; --surface-2:#26282B;
+  --border:#34373B; --grid:#2B2E31; --axis:#4D5157;
+  --ember-ink:#E8873C;
+  --gridline:rgba(255,255,255,.030); --gridline-2:rgba(255,255,255,.055);
+  --s1:#6E8CA8; --s2:#E8873C;
+  --good:#4FA96B; --crit:#D9534F; --warn:#D9A441; --up:#4FA96B; --downink:#D9534F;
+  --goodfill:rgba(79,169,107,.16); --critfill:rgba(217,83,79,.16); --warnfill:rgba(217,164,65,.16);
+  --upfill:rgba(79,169,107,.16); --downfill:rgba(217,83,79,.16);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#F0EEEA; --ink-2:#A8A49B; --muted:#7D7A72;
+  --plane:#0E0F10; --surface:#202225; --surface-2:#26282B;
+  --border:#34373B; --grid:#2B2E31; --axis:#4D5157;
+  --ember-ink:#E8873C;
+  --gridline:rgba(255,255,255,.030); --gridline-2:rgba(255,255,255,.055);
+  --s1:#6E8CA8; --s2:#E8873C;
+  --good:#4FA96B; --crit:#D9534F; --warn:#D9A441; --up:#4FA96B; --downink:#D9534F;
+  --goodfill:rgba(79,169,107,.16); --critfill:rgba(217,83,79,.16); --warnfill:rgba(217,164,65,.16);
+  --upfill:rgba(79,169,107,.16); --downfill:rgba(217,83,79,.16);
+}
+
+body{background-color:var(--plane);color:var(--ink);
+  background-image:
+    linear-gradient(var(--gridline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gridline) 1px, transparent 1px),
+    linear-gradient(var(--gridline-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gridline-2) 1px, transparent 1px);
+  background-size:16px 16px, 16px 16px, 96px 96px, 96px 96px;
+  background-position:center top;background-attachment:fixed}
+.sticky{background:var(--plane)}
+
+/* square corners, 1px rules, no shadows */
+.card,.side,.seg,.rb,.btn,.scope,.tag,.soonbox .badge,.skel div,.sugg,
+input[type=search],input[type=text],select{border-radius:2px!important;box-shadow:none!important}
+.card,.side{background:var(--surface)}
+
+/* chrome stays Ink in both themes */
+.appbar,.appfoot{background-color:#16150F;color:#F0EEEA;border-color:#34373B}
+.appbar .logomark{background:rgba(240,238,234,.10);color:#E8873C;border:1px solid #34373B;border-radius:3px}
+.appbar .sys,.appfoot{color:#A8A49B}
+.appbar .div{background:rgba(240,238,234,.18)}
+.appbar .avatar{background:rgba(240,238,234,.12);border-radius:3px}
+.user .role{color:#A8A49B}
+
+/* mono labels, ember signal */
+.card h3{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-family:var(--mono);
+  font-weight:500;color:var(--ember-ink)}
+.pagetitle{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;
+  color:var(--ember-ink);font-weight:500}
+.range{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.09em;
+  background:transparent;border-color:var(--border);color:var(--muted)}
+.kpi .label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kpi .value{font-family:var(--font);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.kpi .hero{color:var(--ember-ink)}
+.hint,.note,.empty{color:var(--muted)}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);background:var(--surface)}
+td{border-color:var(--border)}
+tbody tr:hover,tbody tr.on{background:var(--surface-2)}
+.mini-stat .l{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.mini-stat .v{font-family:var(--font);font-weight:700;letter-spacing:-.02em}
+.pager{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em}
+
+/* controls */
+.seg button[aria-pressed="true"],.rb[aria-pressed="true"]{background:var(--ember);border-color:var(--ember);
+  color:#16150F;font-weight:600}
+.btn[aria-pressed="true"]{background:transparent;border-color:var(--ember);color:var(--ember-ink);font-weight:600}
+.btn{color:var(--ink-2)}
+.nav button{border-radius:2px;color:var(--ink-2)}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button[aria-current="true"]{background:rgba(217,106,36,.12);color:var(--ember-ink);
+  border-left:2px solid var(--ember);font-weight:600}
+.nav button[aria-current="true"] .soon{color:var(--muted);border-color:var(--border)}
+.side .grp{font-family:var(--mono);letter-spacing:.12em}
+.nav .soon{font-family:var(--mono);color:var(--muted);border-color:var(--border)}
+
+/* tags - lighter fills than the chart bars so the mono text stays readable */
+.tag{font-family:var(--mono);letter-spacing:.02em}
+.tag.up,.tag.q10{background:var(--goodfill);color:var(--up);border-color:var(--up)}
+.tag.down,.tag.qover{background:var(--critfill);color:var(--downink);border-color:var(--downink)}
+.tag.jumpup{background:var(--surface-2);color:var(--up);border-color:var(--border)}
+.tag.jumpdn{background:var(--surface-2);color:var(--downink);border-color:var(--border)}
+.tag.qlow{background:var(--warnfill);color:var(--warn);border-color:var(--warn)}
+.tag.n{background:var(--surface-2);color:var(--ink-2);border-color:var(--border)}
+
+/* misc surfaces */
+.tip{background:var(--surface);border-color:var(--axis);color:var(--ink)}
+.sugg{background:var(--surface);border-color:var(--axis)}
+input[type=search],input[type=text],select{background:var(--surface-2);border-color:var(--border);color:var(--ink)}
+.soonbox .badge{font-family:var(--mono);color:var(--ember-ink);background:rgba(217,106,36,.12);
+  border:1px solid var(--border)}
+.skel div{background:var(--surface-2);border:1px dashed var(--border)}
+.signout{color:#A8A49B;border-color:#34373B;border-radius:2px}
+.signout:hover{color:#F0EEEA;border-color:#4D5157}
+
+/* ================================================================ v2 shell additions (2026-11-24)
+   Sign-in check, sidebar groups, generic area panel. Drop-zone and admin
+   styles get added here as their modules land. */
+body.checking .wrap, body.checking .side { visibility:hidden; }
+.side .grp + .nav { margin-bottom:6px; }
+.area-head{display:flex;align-items:center;gap:12px;padding:7px 0 8px;margin-bottom:10px;border-bottom:1px solid var(--border)}
+.area-head .sub{font-size:12px;color:var(--muted)}
+.hidden{display:none !important}
+
+/* ================================================================ v2 screens (2026-11-24)
+   Uploads, Employees, Settings, toasts. Same tokens as the dashboard above.
+   One screen, no page scrolling: long lists scroll inside their own card. */
+:root{--view-h:calc(100vh - var(--hdr) - var(--ftr) - 74px)}
+.area-head .sp{flex:1}
+#pageTools{display:flex;gap:6px;align-items:center}
+.yearsel{font-family:var(--mono);font-size:11px}
+.scroll{overflow:auto;min-height:0}
+tr.muted td{color:var(--muted)}
+.btn{cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ember);border-color:var(--ember);color:#16150F;font-weight:600}
+.btn.primary:hover:not(:disabled){filter:brightness(1.05)}
+.btn.danger{color:var(--crit);border-color:var(--crit)}
+a.btn{text-decoration:none;display:inline-block}
+input[type=date],input[type=number],input[type=email]{font:inherit;font-size:12.5px;color:var(--ink);background:var(--surface-2);
+  border:1px solid var(--border);border-radius:2px;padding:5px 8px}
+input[type=text]{padding:5px 8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.row .sp,.up-file .sp{flex:1}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.form.narrow{grid-template-columns:minmax(240px,360px)}
+.form label{display:flex;flex-direction:column;gap:3px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.form input{text-transform:none;letter-spacing:0;font-family:var(--font)}
+.sub-h{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.toast{position:fixed;left:50%;top:calc(var(--hdr) + 10px);transform:translateX(-50%) translateY(-12px);opacity:0;pointer-events:none;
+  background:#16150F;color:#F0EEEA;border-left:3px solid var(--ember);padding:9px 14px;font-size:13px;z-index:90;transition:.2s;max-width:640px}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast.bad{border-left-color:var(--crit)}
+.boot-error{position:fixed;left:50%;top:80px;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border);
+  border-left:3px solid var(--crit);padding:12px 16px;font-size:14px;z-index:95}
+
+/* ---- Settings ---- */
+.set-card{height:var(--view-h);display:flex;flex-direction:column;min-height:0}
+.set-card .tablewrap{flex:1}
+.set-card td,.set-card th{text-align:left}
+.invite{margin:0 0 10px}
+.invite input[type=text]{width:220px}
+.conn{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.conn>div{flex:1;display:flex;flex-direction:column}
+.conn span{font-size:12px;color:var(--muted)}
+.conn .res{flex-basis:320px;font-size:12px}
+
+@media(max-width:900px){.up-grid,.emp-grid{grid-template-columns:1fr;height:auto}.form{grid-template-columns:1fr}}
+
+.sugg-row{flex-basis:100%;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-2);padding:2px 0 4px}
+.sugg-row b{color:var(--ink)}
+.ms-btn{display:flex;align-items:center;justify-content:center;gap:10px}
+td.mono{font-family:var(--mono);font-size:12px}
+
+/* ---- Home (the template's example screen) ---- */
+.home-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px}
+.home-next ol{margin:4px 0 0 18px;padding:0;line-height:1.9;font-size:13.5px}
+.home-next code{font-family:var(--mono);font-size:12px;background:var(--surface-2);padding:1px 4px}

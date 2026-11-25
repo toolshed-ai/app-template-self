@@ -1,0 +1,46 @@
+# Checks every push and pull request (deploy.yml does the deploying).
+name: check
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: JavaScript parses
+        run: |
+          set -e
+          for f in $(find app/js api/src -name '*.js'); do node --check "$f"; done
+      - name: JSON files are valid
+        run: |
+          set -e
+          for f in toolshed.json staticwebapp.config.template.json api/package.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || { echo "invalid JSON: $f"; exit 1; }; done
+      - name: The tool is still gated (its own sign-in, or its marketplace)
+        run: |
+          set -e
+          node -e "(() => {
+            const fs = require('fs');
+            const m = JSON.parse(fs.readFileSync('toolshed.json','utf8'));
+            if (m.schema !== 'toolshed.tool/1') throw new Error('toolshed.json schema');
+            if (fs.existsSync('staticwebapp.config.app.json')) {
+              // Own sign-in: the API checks every data call; these must stay.
+              JSON.parse(fs.readFileSync('staticwebapp.config.app.json','utf8'));
+              for (const f of ['api/src/session.js', 'api/src/guard.js', 'api/src/functions/auth.js', 'app/js/access.js', 'app/signin.html'])
+                if (!fs.existsSync(f)) throw new Error(f + ' is missing -- the app would have no sign-in');
+              for (const f of fs.readdirSync('api/src/functions')) {
+                const t = fs.readFileSync('api/src/functions/' + f, 'utf8');
+                if (f !== 'auth.js' && /app\\.http\\(/.test(t) && !/guard\\(req/.test(t)) throw new Error(f + ' has no guard(req, ...) -- every data function checks the person first');
+              }
+              console.log('own sign-in: ok'); return;
+            }
+            const c = JSON.parse(fs.readFileSync('staticwebapp.config.template.json','utf8'));
+            if (!c.auth || c.auth.rolesSource !== '/api/roles') throw new Error('rolesSource must be /api/roles');
+            const r = c.routes.find(x => x.route === '/*');
+            if (!r || !(r.allowedRoles || []).includes('granted')) throw new Error('/* must need the granted role');
+            if (!c.routes.find(x => x.route === '/toolshed.json')) throw new Error('/toolshed.json route missing');
+            console.log('gated: ok');
+          })()"

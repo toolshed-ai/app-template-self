@@ -1,0 +1,23 @@
+# Secrets — never commit or sync real keys
+config/.env
+
+# Installed packages & build output — never commit
+node_modules/
+.next/
+dist/
+build/
+__pycache__/
+.venv/
+
+# .NET build output & local user settings
+bin/
+obj/
+*.user
+
+# Local function settings (real secrets) and generated deploy layout
+api/local.settings.json
+deploy/
+
+# OS junk
+.DS_Store
+Thumbs.db

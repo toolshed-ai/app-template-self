@@ -1,0 +1,21 @@
+{
+  "schema": "toolshed.tool/1",
+  "tool_id": "",
+  "slug": "app-template-self",
+  "name": "New Tool (own sign-in)",
+  "description": "Replace with one sentence, in the words of the people who use it.",
+  "access": "self",
+  "visibility": "public",
+  "plan": "free",
+  "fixed": { "plan": "free", "access": "self" },
+  "uses": {
+    "ai": false,
+    "embeddings": false,
+    "database": true
+  },
+  "publisher": {
+    "name": "",
+    "contact": ""
+  },
+  "repo": ""
+}
