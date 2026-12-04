@@ -6,7 +6,7 @@ Read this file at the start of every session on this tool.
 
 <Fill in: one paragraph -- who uses it, what it does, where its data comes from.>
 
-Built from `toolshed-ai/app-template-self`: a tool that **signs people in itself**
+Built from the `app-template-self` template: a tool that **signs people in itself**
 (no marketplace gate). Free Static Web Apps plan, its own Postgres database,
 its own invite list.
 
@@ -33,7 +33,7 @@ its own invite list.
 |---|---|
 | `app/index.html` | The shell: header, sidebar, one empty `view-<name>` panel per screen |
 | `app/js/` | `config`, `core`, `access` (who's signed in), `modules` (the sidebar registry), one file per screen, `main` last |
-| `app/styles.css` | One stylesheet: toolshed-ai tokens + skin; add a screen's rules in its own section at the end |
+| `app/styles.css` | One stylesheet: design tokens + skin; add a screen's rules in its own section at the end |
 | `api/src/functions/` | API endpoints: `auth`, `people`, `settings`, `example` (the pattern) |
 | `api/src/` | `db` (Postgres, applies `db/schema.sql` itself), `guard`, `session`, `audit`, `site` |
 | `api/integrations/` | One file per outside system (`mail.js` = Graph email) |

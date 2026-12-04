@@ -2,7 +2,7 @@
 # marketplace's deploy-tool.ps1, which stores each site's deploy token as a
 # secret and its build values as repo variables. TARGETS lists the sites:
 # MAIN is the tool's own site (plain names: TOOL_URL, ...); a hosted copy for
-# a client is named after it (TOOL_URL__HOPROBOT, ...). Until deploy-tool has
+# a client is named after it (TOOL_URL__ACME, ...). Until deploy-tool has
 # run, this workflow skips itself. Site settings (sign-in, who it asks) are
 # never touched here -- only the code.
 name: deploy

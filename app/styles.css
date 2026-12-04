@@ -1,5 +1,5 @@
-/* Styles -- toolshed-ai design tokens first, app rules below the divider, then
-   the toolshed-ai skin (Ink / Bone / Ember) which overrides the app tokens.
+/* Styles -- design tokens first, app rules below the divider, then
+   the base skin (Ink / Bone / Ember) which overrides the app tokens.
    Keep one stylesheet; add a screen's rules in its own titled section at the end. */
 
 :root {
@@ -60,7 +60,7 @@ body{margin:0;background:var(--plane);color:var(--ink);font-family:var(--font);
 /* ---- fixed brand header / footer ---- */
 .appbar{position:fixed;left:0;right:0;top:0;height:var(--hdr);z-index:60;background:var(--brand);
   color:var(--brand-ink);display:flex;align-items:center;gap:14px;padding:0 18px}
-/* graph-paper texture - a quiet nod to the toolshed-ai site ground */
+/* graph-paper texture */
 .appbar,.appfoot{
   background-color:var(--brand);
   background-image:
@@ -179,7 +179,7 @@ tr.clickable td:first-child{cursor:pointer}
 }
 @media(max-width:480px){ .appfoot .right span:last-child{display:none} }
 
-/* toolshed-ai header mark + rev stamp ------------------------------------ */
+/* header mark + rev stamp ------------------------------------ */
 .ts-brand{display:inline-flex;align-items:center;color:var(--brand-dim);
   text-decoration:none;flex:0 0 auto;transition:color .15s ease}
 .ts-brand:hover{color:var(--brand-ink)}
@@ -226,7 +226,7 @@ tr.clickable td:first-child{cursor:pointer}
 .skel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
 .skel div{height:56px;border-radius:10px;background:var(--surface);border:1px dashed var(--border)}
 
-/* ================================================================ toolshed-ai skin
+/* ================================================================ base skin
    Ported from the approved prototype (2026-09-07). One shell, two grounds:
    Bone for light, Graphite/black for dark. Ember is the signal in both - Ember Deep
    on light, Ember Light on dark, so the accent keeps contrast either way. The header

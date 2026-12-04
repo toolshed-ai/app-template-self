@@ -2,7 +2,7 @@
 #
 # Without this, Windows checks out LF and writes back CRLF, so `git status`
 # reports the entire repo as modified and a real change can hide inside a few
-# hundred lines of line-ending churn. Every toolshed-ai repo carries this.
+# hundred lines of line-ending churn. Every tool repo carries this.
 
 * text=auto eol=lf
 

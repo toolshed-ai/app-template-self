@@ -2,7 +2,7 @@
 
 **What it is:** <one paragraph in plain English>
 
-Built from the **own sign-in** tool template (`toolshed-ai/app-template-self`):
+Built from the **own sign-in** tool template (`app-template-self`):
 people sign in with their Microsoft work account (or a one-time email link, if
 email is set up), and an admin decides who gets in on **Settings > People**.
 
